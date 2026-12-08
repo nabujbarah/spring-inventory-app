@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Part Form</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+</head>
+<body>
+<h1>Inhouse Part Detail</h1>
+
+<form th:action="@{/showFormAddInPart}" th:object="${inhousepart}" method="POST">
+
+    <!-- Add hidden form field to handle update -->
+    <p><input type="hidden" th:field="*{id}"/></p>
+
+    <p class="mb-3 d-flex align-items-center">
+        <label class="me-2 mb-0" style="width: 100px;">Name:</label>
+        <input type="text" th:field="*{name}" placeholder="Name" class="form-control mb-4 col-4"/>
+    </p>
+    <p th:if="${#fields.hasErrors('name')}" th:errors="*{name}">Name Error</p>
+
+    <p class="mb-3 d-flex align-items-center">
+        <label class="me-2 mb-0" style="width: 100px;">Price:</label>
+        <input type="text" th:field="*{price}" placeholder="Price" class="form-control mb-4 col-4"/>
+    </p>
+    <p th:if="${#fields.hasErrors('price')}" th:errors="*{price}">Price Error</p>
+
+    <p class="mb-3 d-flex align-items-center">
+        <label class="me-2 mb-0" style="width: 100px;">Inventory:</label>
+        <input type="text" th:field="*{inv}" placeholder="Inventory" class="form-control mb-4 col-4"/>
+    </p>
+    <p th:if="${#fields.hasErrors('inv')}" th:errors="*{inv}">Inventory Error</p>
+
+    <p class="mb-3 d-flex align-items-center">
+        <label class="me-2 mb-0" style="width: 100px;">Part ID:</label>
+        <input type="text" th:field="*{partId}" placeholder="Part ID" class="form-control mb-4 col-4"/>
+    </p>
+    <p th:if="${#fields.hasErrors('partId')}" th:errors="*{partId}">Part ID Error</p>
+
+    <p class="mb-3 d-flex align-items-center">
+        <label class="me-2 mb-0" style="width: 100px;">Min Inventory:</label>
+        <input type="text" th:field="*{minInv}" placeholder="Min Inventory" class="form-control mb-4 col-4"/>
+    </p>
+    <p th:if="${#fields.hasErrors('minInv')}" th:errors="*{minInv}">Min Inventory Error</p>
+
+    <p class="mb-3 d-flex align-items-center">
+        <label class="me-2 mb-0" style="width: 100px;">Max Inventory:</label>
+        <input type="text" th:field="*{maxInv}" placeholder="Max Inventory" class="form-control mb-4 col-4"/>
+    </p>
+    <p th:if="${#fields.hasErrors('maxInv')}" th:errors="*{maxInv}">Max Inventory Error</p>
+
+    <div th:if="${#fields.hasErrors('*')}">
+        <ul>
+            <li th:each="err : ${#fields.errors('*')}" th:text="${err}"></li>
+        </ul>
+    </div>
+
+    <p><input type="submit" value="Submit" /></p>
+</form>
+
+<a href="http://localhost:8080/">Link to Main Screen</a>
+</body>
+</html>
